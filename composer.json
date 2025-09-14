@@ -1,16 +1,16 @@
 {
     "name": "samuca/mvc",
     "description": "MVC structure",
-    "autoload": {
-        "psr-4": {
-            "Samuca\\Mvc\\": "src/"
-        }
-    },
     "authors": [
         {
             "name": "samuel",
             "email": "samucabyte@gmail.com"
         }
     ],
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
     "require": {}
 }
