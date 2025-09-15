@@ -1,29 +1,37 @@
 <?php
-require_once('../app/controller/HomeController.php');
-require_once('../app/controller/errors/HttpErrorController.php');
+
+namespace App\core;
+
+use App\Controllers\Errors\HttpErrorController;
+
 class Router
 {
     public function dispatch($url)
     {
         $url = trim($url, '/');
         $parts = $url ? explode('/', $url) : [];
+
         $controllerName = $parts[0] ?? 'Home';
-        $controllerName = ucfirst($controllerName) . 'Controller';
+        $controllerName = 'App\Controllers\\' . ucfirst($controllerName) . 'Controller';
+
+        $actionName = $parts[1] ?? 'index';
 
         if (!class_exists($controllerName)) {
-            $controllerName = 'HttpErrorController';
+
+            $controller = new HttpErrorController();
+            $controller->notFound();
+            return;
         }
         $controller = new $controllerName();
 
-        $actionName = $parts[1] ?? 'index';
         if (!method_exists($controller, $actionName)) {
-            $notFound = new HttpErrorController();
-            $notFound->index();
-            exit();
+            $controller = new HttpErrorController();
+            $controller->notFound();
+            return;
         }
         $parans = array_slice($parts, 2);
 
-        // $controller->$actionName();
+        $controller->$actionName();
         call_user_func_array([$controller, $actionName], $parans);
     }
 }
